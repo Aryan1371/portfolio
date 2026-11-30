@@ -10,7 +10,6 @@ const DEFAULT_PORTFOLIO_DATA = {
     name: "Aryan Raj",
     role: "CS & AI Undergraduate ·",
     badge: "B.Tech CS & AI (1st Year) · Open for Internships",
-    statusText: "SYSTEM: ONLINE // GITHUB: ARYAN1371",
     typedWords: [
       "Full-Stack Builder",
       "AI & LLM Systems Developer",
