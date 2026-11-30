@@ -1,43 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <script>
-    try {
-      const savedScheme = localStorage.getItem('color-scheme');
-      if (savedScheme === 'light' || savedScheme === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-        document.documentElement.setAttribute('data-theme', savedScheme);
-      }
-    } catch (_) {}
-  </script>
   <title>Aryan Raj — CS &amp; AI Portfolio | Aryan1371</title>
-  <meta name="description" content="Portfolio of Aryan Raj (GitHub: Aryan1371) — 1st-year B.Tech CS &amp; AI undergraduate at Newton School of Technology, ADYPU. Projects, 10 S&amp;AI open-source pull requests, verified skills, and contact." />
+  <meta name="description" content="Portfolio of Aryan Raj (GitHub: Aryan1371) — 1st-year B.Tech CS &amp; AI undergraduate at Newton School of Technology, ADYPU. Explore projects, S&amp;AI open-source pull requests, verified skills, and contact links." />
+  <meta name="keywords" content="Aryan Raj, Aryan1371, Newton School of Technology, ADYPU, B.Tech CS AI, Python, TypeScript, React, FastAPI, Playwright, Open Source" />
   <meta property="og:title" content="Aryan Raj — CS &amp; AI Undergraduate Portfolio" />
   <meta property="og:description" content="Full-stack AI systems, LLM visualizers, and 10 open-source Playwright &amp; accessibility pull requests on S&amp;AI-Projects." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Minimal Top Reading Progress Bar -->
+  <!-- Full-Page Three.js 3D Particle Galaxy Background -->
+  <div id="galaxy-bg-container" class="galaxy-bg-container" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar with Glowing Trailing Comet -->
   <div class="scroll-progress-container" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar">
+      <div class="scroll-progress-glow" id="scroll-progress-glow"></div>
+    </div>
   </div>
 
+  <!-- Floating Cyber Scroll Telemetry HUD -->
+  <aside class="cyber-scroll-hud" id="cyber-scroll-hud" aria-hidden="true">
+    <div class="hud-scanner-bar"></div>
+    <div class="hud-scroll-content">
+      <div class="hud-arrow-box" id="hud-arrow-box">
+        <span class="hud-arrow-icon" id="hud-scroll-arrow">↓</span>
+      </div>
+      <div class="hud-telemetry-text">
+        <div class="hud-row-top">
+          <span class="hud-dir-text" id="hud-scroll-dir">READY // STANDBY</span>
+          <span class="hud-velocity-tag" id="hud-scroll-vel">STEADY</span>
+        </div>
+        <div class="hud-row-bottom">
+          <span class="hud-zone-text" id="hud-scroll-zone">// HERO_NODE</span>
+          <span class="hud-depth-text" id="hud-scroll-pct">00%</span>
+        </div>
+      </div>
+      <div class="hud-mini-meter">
+        <div class="hud-mini-meter-fill" id="hud-meter-fill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Vertical Cyber Quick-Nav Radar -->
+  <nav class="quick-nav-radar" id="quick-nav-radar" aria-label="Section Quick Navigation">
+    <div class="radar-track"></div>
+    <ul class="radar-list" role="list">
+      <li><a href="#hero" class="radar-dot active" data-section="hero" aria-label="Jump to Home"><span class="radar-dot-pulse"></span><span class="radar-tooltip">00 // Home</span></a></li>
+      <li><a href="#about" class="radar-dot" data-section="about" aria-label="Jump to About Me"><span class="radar-dot-pulse"></span><span class="radar-tooltip">01 // About Me</span></a></li>
+      <li><a href="#skills" class="radar-dot" data-section="skills" aria-label="Jump to Skills"><span class="radar-dot-pulse"></span><span class="radar-tooltip">02 // Skills</span></a></li>
+      <li><a href="#contributions" class="radar-dot" data-section="contributions" aria-label="Jump to Open-Source PRs"><span class="radar-dot-pulse"></span><span class="radar-tooltip">03 // S&amp;AI PRs</span></a></li>
+      <li><a href="#projects" class="radar-dot" data-section="projects" aria-label="Jump to Projects"><span class="radar-dot-pulse"></span><span class="radar-tooltip">04 // Projects</span></a></li>
+      <li><a href="#education" class="radar-dot" data-section="education" aria-label="Jump to Education &amp; Achievements"><span class="radar-dot-pulse"></span><span class="radar-tooltip">05 // Education</span></a></li>
+      <li><a href="#contact" class="radar-dot" data-section="contact" aria-label="Jump to Contact"><span class="radar-dot-pulse"></span><span class="radar-tooltip">06 // Contact</span></a></li>
+    </ul>
+  </nav>
+
   <!-- ═══════════ HEADER & NAVBAR ═══════════ -->
-  <header class="site-header">
+  <header>
     <nav class="navbar" id="navbar" aria-label="Main navigation">
       <div class="nav-container">
         <a href="#hero" class="nav-logo" aria-label="Aryan Raj home">
-          <span class="logo-mark" id="nav-initials">AR</span>
-          <span class="logo-name">Aryan Raj</span>
+          <span class="logo-bracket">&lt;</span><span id="nav-initials">AR</span><span class="logo-bracket">/&gt;</span>
         </a>
 
         <ul class="nav-links" id="nav-links" role="list">
@@ -50,10 +82,9 @@
         </ul>
 
         <div class="nav-actions">
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light/dark mode">
-            <span class="theme-icon-light" aria-hidden="true">☀️</span>
-            <span class="theme-icon-dark" aria-hidden="true">🌙</span>
-            <span class="visually-hidden" id="theme-toggle-text">Toggle theme</span>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" type="button">
+            <span class="theme-icon moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon sun" aria-hidden="true">☀️</span>
           </button>
           <a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hide-mobile">GitHub ↗</a>
           <button class="hamburger" id="hamburger" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
@@ -67,85 +98,142 @@
   <main id="main-content" tabindex="-1">
     <!-- ═══════════ HERO ═══════════ -->
     <section class="hero" id="hero" aria-label="Introduction">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-eyebrow" id="hero-badge-text">B.Tech CS &amp; AI (1st Year) · Open for Internships</p>
-          <h1 class="hero-title" id="hero-name">Aryan Raj</h1>
-          <p class="hero-subtitle">
-            <span id="hero-role-prefix">CS &amp; AI Undergraduate ·</span>
-            <span id="typed-text">Full-Stack &amp; AI Developer</span>
-          </p>
-          <p class="hero-description" id="hero-tagline">
-            1st-year <strong>B.Tech CS &amp; AI</strong> student at <strong>Newton School of Technology (ADYPU)</strong> building AI security platforms, LLM visualizers, and verified open-source browser test suites.
-          </p>
-          <div class="hero-cta">
-            <a href="#contributions" class="btn btn-primary btn-lg" id="view-prs-btn">View 10 S&amp;AI PRs →</a>
-            <a href="#projects" class="btn btn-ghost btn-lg" id="view-work-btn">Explore Projects</a>
-          </div>
-          <dl class="hero-stats">
-            <div class="stat">
-              <dt>Featured Projects</dt>
-              <dd><span id="stat-projects">4</span> Repos</dd>
-            </div>
-            <div class="stat">
-              <dt>S&amp;AI Open Source</dt>
-              <dd><span id="stat-prs">10</span> PRs</dd>
-            </div>
-            <div class="stat">
-              <dt>Public GitHub</dt>
-              <dd><span id="stat-repos">8</span>+ Repos</dd>
-            </div>
-          </dl>
+      <div class="hero-bg-image"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
+
+      <div class="hero-animation" aria-hidden="true">
+        <div class="anim-shape shape-1"></div>
+        <div class="anim-shape shape-2"></div>
+        <div class="anim-shape shape-3"></div>
+        <div class="anim-shape shape-4"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="cyber-parallax-rune rune-hero-1" data-parallax-speed="0.22" aria-hidden="true">
+          <span class="rune-tag">// ARYAN1371</span>
+          <span class="rune-coord">NST · ADYPU PUNE</span>
+        </div>
+        <div class="cyber-parallax-rune rune-hero-2" data-parallax-speed="-0.26" aria-hidden="true">
+          <span class="rune-glyph">◇ CS &amp; AI // BATCH TURING</span>
         </div>
 
-        <aside class="hero-summary-card" aria-label="Developer summary">
-          <div class="summary-card-header">
-            <span class="summary-mono">profile.json</span>
-            <a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" class="summary-handle">@Aryan1371 ↗</a>
+        <div class="hero-content">
+          <div class="hero-badge reveal" id="hero-badge-wrap">
+            <span class="badge-dot"></span>
+            <span id="hero-badge-text">B.Tech CS &amp; AI (1st Year) · Open for Internships</span>
           </div>
-          <dl class="summary-specs">
-            <div>
-              <dt>Institution</dt>
-              <dd>Newton School of Technology, ADYPU Pune</dd>
-            </div>
-            <div>
-              <dt>Program</dt>
-              <dd>B.Tech Computer Science &amp; AI (Class of 2030)</dd>
-            </div>
-            <div>
-              <dt>Enrollment</dt>
-              <dd><code>E26B07F0733</code> · Batch Turing</dd>
-            </div>
-            <div>
-              <dt>Focus Areas</dt>
-              <dd>Full-Stack Web, LLM Tooling, Playwright QA</dd>
-            </div>
-          </dl>
-          <div class="summary-index">
-            <span class="summary-index-label">Portfolio Sections</span>
-            <ol class="summary-index-list">
-              <li><a href="#about">About Me</a></li>
-              <li><a href="#skills">Verified Skills</a></li>
-              <li><a href="#contributions">S&amp;AI Contributions (10 PRs)</a></li>
-              <li><a href="#projects">GitHub Projects</a></li>
-              <li><a href="#education">Education &amp; Achievements</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ol>
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="gradient-text" id="hero-name">Aryan Raj</span>
+          </h1>
+          <p class="hero-subtitle reveal">
+            <span id="hero-role-prefix">CS &amp; AI Undergraduate ·</span> <span class="typed-text" id="typed-text"></span><span class="cursor-blink" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-description reveal" id="hero-tagline">
+            1st-year <strong>B.Tech CS &amp; AI</strong> student at <strong>Newton School of Technology (ADYPU)</strong> building AI security platforms, LLM visualizers, and verified open-source browser test suites.
+          </p>
+          <div class="hero-cta reveal">
+            <a href="#contributions" class="btn btn-primary btn-lg" id="view-prs-btn">
+              <span>View 10 S&amp;AI PRs</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#projects" class="btn btn-ghost btn-lg" id="view-work-btn">Explore Projects</a>
           </div>
-        </aside>
+          <div class="hero-stats reveal">
+            <div class="stat">
+              <span class="stat-number" id="stat-projects" data-count="4">4</span><span class="stat-plus">+</span>
+              <span class="stat-label">Featured Projects</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-number" id="stat-prs" data-count="10">10</span>
+              <span class="stat-label">S&amp;AI PRs Submitted</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-number" id="stat-repos" data-count="8">8</span><span class="stat-plus">+</span>
+              <span class="stat-label">GitHub Repos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Cyber-Hologram Canvas Visual -->
+        <div class="hero-visual reveal" aria-label="Interactive 3D Cyber Hologram">
+          <div class="hero-canvas-container" id="hero-canvas-container">
+            <div class="canvas-hud-bar">
+              <div class="hud-left">
+                <span class="hud-status-dot"></span>
+                <span class="hud-label">ARYAN_RAJ // E26B07F0733</span>
+              </div>
+              <div class="hud-right">
+                <span class="hud-mode" id="canvas-hud-mode">SYS: ONLINE</span>
+                <span class="hud-fps" id="canvas-fps">60 FPS</span>
+              </div>
+            </div>
+
+            <div class="canvas-viewport-wrap">
+              <canvas id="hero-3d-canvas" class="hero-3d-canvas" width="500" height="420" aria-label="Interactive 3D particle sphere and cyber rings"></canvas>
+              <div class="canvas-scanline" aria-hidden="true"></div>
+            </div>
+
+            <div class="canvas-interactive-hint">
+              <span class="hint-icon" aria-hidden="true">✦</span>
+              <span>Hover to rotate • Click to scatter particles</span>
+            </div>
+
+            <div class="hero-float-badge float-badge-1">
+              <span class="badge-icon" aria-hidden="true">🛡️</span>
+              <span>TrustShield AI</span>
+            </div>
+            <div class="hero-float-badge float-badge-2">
+              <span class="badge-icon" aria-hidden="true">🧪</span>
+              <span>10 S&amp;AI PRs</span>
+            </div>
+            <div class="hero-float-badge float-badge-3">
+              <span class="badge-icon" aria-hidden="true">⚡</span>
+              <span>Groq LLM Lab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="mouse"><div class="wheel"></div></div>
+        <span>Scroll Down</span>
       </div>
     </section>
 
     <!-- ═══════════ 1. ABOUT ME ═══════════ -->
-    <section class="section section-alt" id="about" aria-label="About me">
+    <section class="about section" id="about" aria-label="About me">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">01 / About Me</span>
-          <h2 class="section-title">About Aryan Raj</h2>
+          <h2 class="section-title">About <span class="gradient-text">Aryan Raj</span></h2>
+          <div class="section-circuit-line"></div>
+        </div>
+        <div class="cyber-parallax-rune rune-about-1" data-parallax-speed="0.24" aria-hidden="true">
+          <span class="rune-tag">// NST_ADYPU</span>
+          <span class="rune-coord">[ E26B07F0733 ]</span>
         </div>
 
         <div class="about-grid">
-          <div class="about-prose">
+          <div class="about-image-wrapper reveal">
+            <div class="about-image-frame">
+              <div class="about-avatar">
+                <div class="avatar-initials" id="about-avatar-initials">AR</div>
+                <div class="avatar-glow"></div>
+              </div>
+              <div class="experience-badge">
+                <span class="exp-number" id="about-exp-badge">1st Yr</span>
+                <span class="exp-text" id="about-exp-subtext">B.Tech<br/>CS &amp; AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
             <p class="about-intro" id="about-intro">
               I am <strong>Aryan Raj</strong>, a first-year undergraduate pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence</strong> at <strong>Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</strong> (Enrollment <code>E26B07F0733</code>, Batch Turing).
             </p>
@@ -155,6 +243,31 @@
             <p class="about-text" id="about-bio-2">
               I have built four public technical repositories on GitHub—including a bilingual anti-fraud platform and a real-time Groq LLM lab—and submitted ten open-source pull requests to <code>S-AI-Projects/css-examples</code>. My objective is to secure Software Engineering or AI/ML Engineering internships where I can contribute to production systems and reliable developer infrastructure.
             </p>
+
+            <div class="about-highlights" id="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">🛡️</span>
+                <div>
+                  <strong>Full-Stack &amp; AI Systems</strong>
+                  <span>FastAPI + React platforms, OCR pipelines, and Groq LPU inference labs</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">🧪</span>
+                <div>
+                  <strong>Open-Source Quality &amp; A11y</strong>
+                  <span>10 Playwright E2E, WCAG keyboard/motion, and XSS prevention PRs</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">🎯</span>
+                <div>
+                  <strong>Target Roles</strong>
+                  <span>Software Engineering Intern &amp; AI/ML Engineering Intern</span>
+                </div>
+              </div>
+            </div>
+
             <div class="about-actions">
               <a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="github-profile-btn">
                 GitHub: @Aryan1371 ↗
@@ -162,32 +275,22 @@
               <a href="#contact" class="btn btn-ghost" id="chat-btn">Contact Me</a>
             </div>
           </div>
-
-          <div class="about-highlights" id="about-highlights">
-            <article class="highlight-card">
-              <h3>Full-Stack &amp; AI Systems</h3>
-              <p>FastAPI + React platforms, OCR pipelines, and Groq LPU inference labs built end-to-end.</p>
-            </article>
-            <article class="highlight-card">
-              <h3>Open-Source Quality &amp; A11y</h3>
-              <p>10 Playwright E2E, WCAG keyboard/motion, and XSS prevention PRs submitted to S&amp;AI-Projects.</p>
-            </article>
-            <article class="highlight-card">
-              <h3>Target Roles</h3>
-              <p>Software Engineering Intern &amp; AI/ML Engineering Intern.</p>
-            </article>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════ 2. SKILLS (EVIDENCE-LINKED) ═══════════ -->
-    <section class="section" id="skills" aria-label="Verified technical skills">
+    <section class="skills section" id="skills" aria-label="Verified technical skills">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">02 / Verified Skills</span>
-          <h2 class="section-title">Evidence-Backed Skills</h2>
+          <h2 class="section-title">Evidence-Backed <span class="gradient-text">Toolkit</span></h2>
           <p class="section-subtitle">Every skill below links directly to applied project code or pull requests on GitHub.</p>
+          <div class="section-circuit-line"></div>
+        </div>
+        <div class="cyber-parallax-rune rune-skills-1" data-parallax-speed="-0.22" aria-hidden="true">
+          <span class="rune-tag">// VERIFIED_STACK</span>
+          <span class="rune-glyph">⬡ CODE_LINKED</span>
         </div>
 
         <div class="skills-grid" id="skills-grid"></div>
@@ -195,17 +298,18 @@
     </section>
 
     <!-- ═══════════ 3. S&AI OPEN-SOURCE CONTRIBUTIONS ═══════════ -->
-    <section class="section section-alt" id="contributions" aria-label="S&amp;AI open-source contributions">
+    <section class="contributions section" id="contributions" aria-label="S&amp;AI open-source contributions">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">03 / S&amp;AI Open-Source Contributions</span>
-          <h2 class="section-title">10 Pull Requests on S&amp;AI-Projects</h2>
-          <p class="section-subtitle">Original contributions verified against pull requests and issue records on GitHub.</p>
+          <h2 class="section-title">10 Pull Requests on <span class="gradient-text">S&amp;AI-Projects</span></h2>
+          <p class="section-subtitle">Original contributions verified against GitHub pull requests and issue records.</p>
+          <div class="section-circuit-line"></div>
         </div>
 
-        <div class="contrib-repo-banner" id="contrib-repo-banner">
+        <div class="contrib-repo-banner reveal" id="contrib-repo-banner">
           <div class="contrib-repo-info">
-            <span class="contrib-repo-badge">Target Repository</span>
+            <span class="contrib-repo-badge">TARGET REPOSITORY</span>
             <h3>
               <a href="https://github.com/S-AI-Projects/css-examples" target="_blank" rel="noopener noreferrer" id="contrib-repo-name">S-AI-Projects/css-examples ↗</a>
             </h3>
@@ -217,7 +321,7 @@
           </div>
         </div>
 
-        <div class="contrib-table-wrapper" tabindex="0" role="region" aria-labelledby="contrib-table-caption">
+        <div class="contrib-table-wrapper reveal" tabindex="0" role="region" aria-labelledby="contrib-table-caption">
           <table class="contrib-table" id="contrib-table">
             <caption id="contrib-table-caption" class="visually-hidden">S&amp;AI-Projects css-examples Pull Requests by Aryan Raj (R56-T041 to R56-T050)</caption>
             <thead>
@@ -235,12 +339,17 @@
     </section>
 
     <!-- ═══════════ 4. PROJECTS ═══════════ -->
-    <section class="section" id="projects" aria-label="Projects showcase">
+    <section class="projects section" id="projects" aria-label="Projects showcase">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">04 / Projects</span>
-          <h2 class="section-title">GitHub Projects</h2>
-          <p class="section-subtitle">Presentable repositories covering problem statement, solution architecture, tech stack, and individual contribution.</p>
+          <h2 class="section-title">GitHub <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">Presentable repositories covering problem statement, architecture, tech stack, and individual contribution.</p>
+          <div class="section-circuit-line"></div>
+        </div>
+        <div class="cyber-parallax-rune rune-proj-1" data-parallax-speed="0.2" aria-hidden="true">
+          <span class="rune-tag">// ARYAN1371_REPOS</span>
+          <span class="rune-coord">4 FEATURED</span>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
@@ -248,22 +357,23 @@
     </section>
 
     <!-- ═══════════ 5. EDUCATION & ACHIEVEMENTS ═══════════ -->
-    <section class="section section-alt" id="education" aria-label="Education and achievements">
+    <section class="education section" id="education" aria-label="Education and achievements">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">05 / Education &amp; Achievements</span>
-          <h2 class="section-title">Academic Background &amp; Milestones</h2>
-          <p class="section-subtitle">Degree details, verified GitHub milestones, and active coursework with links.</p>
+          <h2 class="section-title">Academic &amp; <span class="gradient-text">Milestones</span></h2>
+          <p class="section-subtitle">Degree program, academic credentials, and dated accomplishments with verification links.</p>
+          <div class="section-circuit-line"></div>
         </div>
 
         <div class="edu-layout">
-          <div class="edu-column">
-            <h3 class="edu-col-title">Education</h3>
+          <div class="edu-column reveal">
+            <h3 class="edu-col-title">🎓 Education</h3>
             <div class="edu-list" id="education-list"></div>
           </div>
 
-          <div class="edu-column">
-            <h3 class="edu-col-title">Achievements &amp; Coursework</h3>
+          <div class="edu-column reveal">
+            <h3 class="edu-col-title">🏆 Achievements &amp; Coursework</h3>
             <div class="achievements-list" id="achievements-list"></div>
           </div>
         </div>
@@ -271,25 +381,30 @@
     </section>
 
     <!-- ═══════════ 6. CONTACT ═══════════ -->
-    <section class="section" id="contact" aria-label="Contact me">
+    <section class="contact section" id="contact" aria-label="Contact me">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <span class="section-tag">06 / Contact</span>
-          <h2 class="section-title">Get In Touch</h2>
+          <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
           <p class="section-subtitle">Open to Software Engineering &amp; AI/ML internships, open-source collaboration, and technical discussions.</p>
+          <div class="section-circuit-line"></div>
+        </div>
+        <div class="cyber-parallax-rune rune-contact-1" data-parallax-speed="0.18" aria-hidden="true">
+          <span class="rune-tag">// UPLINK_READY</span>
+          <span class="rune-coord">GITHUB: ARYAN1371</span>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-info">
+          <div class="contact-info reveal">
             <div class="contact-intro">
               <h3>Connect with Aryan Raj</h3>
-              <p>Reach out directly via email, inspect my repositories and pull requests on GitHub, or connect on LinkedIn.</p>
+              <p>Reach out directly via email, review my repositories and pull requests on GitHub, or connect on LinkedIn.</p>
             </div>
 
             <div class="contact-details">
               <a href="mailto:a1371rya@gmail.com" class="contact-detail-item" id="email-link">
                 <span class="contact-detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 </span>
                 <div>
                   <span class="contact-detail-label">Professional Email</span>
@@ -298,7 +413,7 @@
               </a>
               <a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" class="contact-detail-item" id="github-contact-link">
                 <span class="contact-detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
                 </span>
                 <div>
                   <span class="contact-detail-label">GitHub (@Aryan1371)</span>
@@ -307,7 +422,7 @@
               </a>
               <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-detail-item" id="linkedin-contact-link">
                 <span class="contact-detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </span>
                 <div>
                   <span class="contact-detail-label">LinkedIn Profile</span>
@@ -316,7 +431,7 @@
               </a>
               <div class="contact-detail-item">
                 <span class="contact-detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </span>
                 <div>
                   <span class="contact-detail-label">Location &amp; Status</span>
@@ -324,27 +439,54 @@
                 </div>
               </div>
             </div>
+
+            <div class="social-links" aria-label="Social and profile links">
+              <a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" class="social-link" id="social-github" aria-label="Aryan Raj GitHub profile">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" id="social-linkedin" aria-label="Aryan Raj LinkedIn profile">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="mailto:a1371rya@gmail.com" class="social-link" id="social-email" aria-label="Email Aryan Raj">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+            </div>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+          <form class="contact-form reveal" id="contact-form" novalidate aria-label="Contact form">
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name</label>
-              <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
+              <div class="input-wrap">
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
+                <span class="input-focus-border"></span>
+              </div>
             </div>
             <div class="form-group">
               <label for="contact-email" class="form-label">Email Address</label>
-              <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@domain.com" required inputmode="email" autocomplete="email" />
+              <div class="input-wrap">
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@domain.com" required inputmode="email" autocomplete="email" />
+                <span class="input-focus-border"></span>
+              </div>
             </div>
             <div class="form-group">
               <label for="contact-subject" class="form-label">Subject</label>
-              <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Internship / Collaboration Inquiry" />
+              <div class="input-wrap">
+                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Internship / Collaboration Inquiry" />
+                <span class="input-focus-border"></span>
+              </div>
             </div>
             <div class="form-group">
               <label for="contact-message" class="form-label">Message</label>
-              <textarea id="contact-message" name="message" class="form-input form-textarea" placeholder="Write your message..." required rows="4"></textarea>
+              <div class="input-wrap">
+                <textarea id="contact-message" name="message" class="form-input form-textarea" placeholder="Write your message..." required rows="5"></textarea>
+                <span class="input-focus-border"></span>
+              </div>
             </div>
             <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
               <span class="btn-text">Send Message</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </span>
             </button>
             <p class="form-success" id="form-success" role="status" aria-live="polite"></p>
           </form>
@@ -358,11 +500,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#hero" class="nav-logo" aria-label="Aryan Raj home">
-            <span class="logo-mark">AR</span>
-            <span class="logo-name">Aryan Raj</span>
+          <a href="#hero" class="nav-logo footer-logo" aria-label="Aryan Raj home">
+            <span class="logo-bracket">&lt;</span>AR<span class="logo-bracket">/&gt;</span>
           </a>
-          <p>B.Tech CS &amp; AI undergraduate at Newton School of Technology (ADYPU). Projects, verified skills, and S&amp;AI open-source pull requests.</p>
+          <p>Aryan Raj · B.Tech CS &amp; AI at Newton School of Technology (ADYPU). Verified projects and S&amp;AI open-source contributions.</p>
         </div>
         <div class="footer-links-col">
           <h4>Sections</h4>
@@ -376,28 +517,247 @@
           </ul>
         </div>
         <div class="footer-links-col">
-          <h4>Profiles</h4>
+          <h4>Connect</h4>
           <ul role="list">
-            <li><a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer" id="social-github">GitHub (@Aryan1371)</a></li>
+            <li><a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer">GitHub (@Aryan1371)</a></li>
             <li><a href="https://github.com/S-AI-Projects/css-examples/pulls?q=is%3Apr+author%3AAryan1371" target="_blank" rel="noopener noreferrer">S&amp;AI Pull Requests</a></li>
-            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" id="social-linkedin">LinkedIn</a></li>
-            <li><a href="mailto:a1371rya@gmail.com" id="social-email">a1371rya@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" id="footer-linkedin">LinkedIn</a></li>
+            <li><a href="mailto:a1371rya@gmail.com">a1371rya@gmail.com</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy" id="footer-copy">&copy; 2026 Aryan Raj (Aryan1371).</p>
-        <a href="#hero" class="footer-top-link">Back to top ↑</a>
+        <p class="footer-copy" id="footer-copy">&copy; 2026 Aryan Raj (Aryan1371). Built for NST · ADYPU Portfolio Evaluation.</p>
+        <a href="#hero" class="footer-top-link" aria-label="Back to top">
+          <span>Top</span> ↑
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Clean Back-to-Top Button -->
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Scroll to top">
-    ↑
+  <!-- Fixed Circular Cyber Back-to-Top Button -->
+  <button id="back-to-top" class="back-to-top-circular" type="button" aria-label="Back to top" title="Scroll to top">
+    <svg class="progress-ring" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="progress-ring-bg" cx="23" cy="23" r="19" fill="none" stroke-width="3" />
+      <circle class="progress-ring-circle" id="scroll-progress-ring" cx="23" cy="23" r="19" fill="none" stroke-width="3" stroke-dasharray="119.38" stroke-dashoffset="119.38" />
+    </svg>
+    <span class="back-to-top-arrow" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M18 15l-6-6-6 6"/></svg>
+    </span>
   </button>
 
+  <!-- Floating Owner Admin Mode Trigger Button -->
+  <button id="admin-toggle-btn" class="admin-float-btn" type="button" title="Owner Admin Mode (Ctrl + Shift + A)" aria-label="Toggle Owner Admin Panel">
+    <span class="admin-btn-pulse" aria-hidden="true"></span>
+    <span class="admin-btn-icon" aria-hidden="true">⚡</span>
+    <span class="admin-btn-label">OWNER ADMIN</span>
+  </button>
+
+  <!-- ═══════════ OWNER ADMIN MODAL (LIVE CMS) ═══════════ -->
+  <div id="admin-modal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+    <div class="admin-drawer">
+      <div class="admin-header">
+        <div class="admin-title-area">
+          <span class="cyber-badge">ROOT_ACCESS // LIVE CMS</span>
+          <h2 id="admin-title" class="admin-title">Owner Admin Dashboard</h2>
+          <p class="admin-subtitle">Update links (LinkedIn, Certificate Verification URLs) or content with localStorage persistence.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button id="admin-close-btn" type="button" class="admin-icon-btn" aria-label="Close admin modal">✕</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab active" type="button" data-tab="tab-hero" role="tab" aria-selected="true">⚡ Hero &amp; Profile</button>
+        <button class="admin-tab" type="button" data-tab="tab-about" role="tab" aria-selected="false">👤 About Me</button>
+        <button class="admin-tab" type="button" data-tab="tab-skills" role="tab" aria-selected="false">🛠️ Linked Skills</button>
+        <button class="admin-tab" type="button" data-tab="tab-projects" role="tab" aria-selected="false">🚀 Projects</button>
+        <button class="admin-tab" type="button" data-tab="tab-contact" role="tab" aria-selected="false">📬 Contact &amp; Links</button>
+        <button class="admin-tab" type="button" data-tab="tab-backup" role="tab" aria-selected="false">💾 Backup &amp; Reset</button>
+      </nav>
+
+      <div class="admin-body">
+        <!-- 1. Hero & Profile -->
+        <div class="admin-panel active" id="tab-hero" role="tabpanel">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-name">Full Name</label>
+              <input type="text" id="edit-name" class="form-input" placeholder="e.g. Aryan Raj" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-role">Role Prefix</label>
+              <input type="text" id="edit-role" class="form-input" placeholder="e.g. CS &amp; AI Undergraduate ·" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-badge">Hero Availability Badge</label>
+            <input type="text" id="edit-badge" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-typed">Dynamic Rotating Words (Comma separated)</label>
+            <input type="text" id="edit-typed" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-tagline">Hero Description Tagline</label>
+            <textarea id="edit-tagline" class="form-input" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- 2. About Me -->
+        <div class="admin-panel" id="tab-about" role="tabpanel">
+          <div class="form-group">
+            <label class="form-label" for="edit-about-intro">About Intro Paragraph</label>
+            <textarea id="edit-about-intro" class="form-input" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-about-bio1">Technical Focus</label>
+            <textarea id="edit-about-bio1" class="form-input" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-about-bio2">Projects &amp; Objectives</label>
+            <textarea id="edit-about-bio2" class="form-input" rows="4"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Skills Manager -->
+        <div class="admin-panel" id="tab-skills" role="tabpanel">
+          <div class="admin-subheading">
+            <h3>Add Evidence-Linked Skill</h3>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="new-skill-cat">Category</label>
+              <select id="new-skill-cat" class="form-input">
+                <option value="Languages">Languages</option>
+                <option value="Frontend &amp; Visualization">Frontend &amp; Visualization</option>
+                <option value="Backend, AI &amp; Browser">Backend, AI &amp; Browser</option>
+                <option value="Testing, Accessibility &amp; Tooling">Testing, Accessibility &amp; Tooling</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-skill-name">Skill Name</label>
+              <input type="text" id="new-skill-name" class="form-input" placeholder="e.g. FastAPI" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-skill-url">Project Code / PR Link</label>
+              <div class="slider-wrap">
+                <input type="url" id="new-skill-url" class="form-input" placeholder="https://github.com/..." />
+                <button type="button" id="add-skill-btn" class="btn btn-primary btn-sm">Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-subheading">
+            <h3>Current Verified Skills</h3>
+          </div>
+          <div id="admin-skills-list" class="admin-items-list"></div>
+        </div>
+
+        <!-- 4. Projects Manager -->
+        <div class="admin-panel" id="tab-projects" role="tabpanel">
+          <div class="admin-subheading">
+            <h3>Add New Project Card</h3>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="new-proj-title">Project Title</label>
+              <input type="text" id="new-proj-title" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-proj-tags">Tags (Comma-separated)</label>
+              <input type="text" id="new-proj-tags" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new-proj-desc">Problem &amp; Architecture Summary</label>
+            <textarea id="new-proj-desc" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="new-proj-img">Image URL / File</label>
+              <input type="text" id="new-proj-img" class="form-input" placeholder="project1.jpg" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-proj-demo">Live Demo URL (optional)</label>
+              <input type="url" id="new-proj-demo" class="form-input" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-proj-code">Repository URL</label>
+              <div class="slider-wrap">
+                <input type="url" id="new-proj-code" class="form-input" placeholder="https://github.com/Aryan1371/..." />
+                <button type="button" id="add-proj-btn" class="btn btn-primary btn-sm">Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-subheading">
+            <h3>Current Projects</h3>
+          </div>
+          <div id="admin-projects-list" class="admin-items-list"></div>
+        </div>
+
+        <!-- 5. Contact & Social -->
+        <div class="admin-panel" id="tab-contact" role="tabpanel">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-email">Professional Email</label>
+              <input type="email" id="edit-email" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-location">Location</label>
+              <input type="text" id="edit-location" class="form-input" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-github">GitHub Profile URL</label>
+              <input type="url" id="edit-github" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-linkedin">LinkedIn Profile URL</label>
+              <input type="url" id="edit-linkedin" class="form-input" placeholder="https://www.linkedin.com/in/your-handle" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Backup & Reset -->
+        <div class="admin-panel" id="tab-backup" role="tabpanel">
+          <div class="backup-grid">
+            <div class="backup-card">
+              <h4>Export Data</h4>
+              <p>Download your portfolio configuration as a portable JSON file.</p>
+              <button type="button" id="export-json-btn" class="btn btn-ghost btn-sm">📥 Export JSON</button>
+            </div>
+            <div class="backup-card">
+              <h4>Import Data</h4>
+              <p>Restore your portfolio from a saved JSON configuration backup.</p>
+              <input type="file" id="import-json-file" accept=".json" style="display:none;" />
+              <button type="button" id="import-json-btn" class="btn btn-ghost btn-sm">📤 Import JSON</button>
+            </div>
+            <div class="backup-card danger-card">
+              <h4>Factory Reset</h4>
+              <p>Discard custom edits and restore the Aryan Raj default portfolio.</p>
+              <button type="button" id="reset-default-btn" class="btn btn-ghost btn-sm danger-btn">🔄 Reset to Defaults</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-footer">
+        <div class="admin-footer-status">
+          <span id="admin-status-msg" class="admin-status-msg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="admin-footer-btns">
+          <button type="button" id="admin-cancel-btn" class="btn btn-ghost btn-sm">Close</button>
+          <button type="button" id="admin-save-btn" class="btn btn-primary btn-sm">💾 Save &amp; Apply Live</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js 3D Engine & Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="portfolio-data.js"></script>
+  <script src="galaxy-bg.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
