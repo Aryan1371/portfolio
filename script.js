@@ -268,6 +268,15 @@ function setupScrollReveal() {
     revealObserver.disconnect();
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    document.querySelectorAll('.reveal').forEach((el) => {
+      el.classList.add('visible');
+      el.classList.remove('hidden-below', 'hidden-above');
+    });
+    return;
+  }
+
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -286,11 +295,10 @@ function setupScrollReveal() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
   );
 
   document.querySelectorAll('.reveal').forEach((el) => {
-    // If not manually set, calculate a staggered index based on its siblings with .reveal
     if (!el.style.getPropertyValue('--item-idx')) {
       const parent = el.parentElement;
       if (parent) {
@@ -722,6 +730,30 @@ class Cyber3DCanvas {
 /* ═══════════════════════════════════════════════
    8. DYNAMIC CONTENT RENDERING & DATA BINDING
 ═══════════════════════════════════════════════ */
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatRichInline(str) {
+  return escapeHtml(str)
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/`(.*?)`/g, '<code>$1</code>');
+}
+
+function safeUrl(url, fallback = '#') {
+  if (!url) return fallback;
+  const trimmed = String(url).trim();
+  if (/^(https?:\/\/|mailto:|#)/i.test(trimmed)) return escapeHtml(trimmed);
+  return fallback;
+}
+
 function renderPortfolioContent(data) {
   if (!data) return;
 
@@ -730,26 +762,35 @@ function renderPortfolioContent(data) {
   if (heroNameEl && data.profile.name) heroNameEl.textContent = data.profile.name;
 
   const heroRoleEl = document.getElementById('hero-role-prefix');
-  if (heroRoleEl && data.profile.role) heroRoleEl.textContent = `${data.profile.role} &`;
+  if (heroRoleEl && data.profile.role) heroRoleEl.textContent = data.profile.role;
 
   const heroBadgeEl = document.getElementById('hero-badge-text');
   if (heroBadgeEl && data.profile.badge) heroBadgeEl.textContent = data.profile.badge;
 
   const heroTaglineEl = document.getElementById('hero-tagline');
   if (heroTaglineEl && data.profile.tagline) {
-    // Convert markdown bold **text** to <strong>
-    const formatted = data.profile.tagline.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    heroTaglineEl.innerHTML = formatted;
+    heroTaglineEl.innerHTML = data.profile.tagline.includes('<strong>')
+      ? data.profile.tagline
+      : formatRichInline(data.profile.tagline);
   }
 
   // Hero Stats
   if (data.profile.heroStats) {
     const sProjects = document.getElementById('stat-projects');
-    const sExp = document.getElementById('stat-experience');
-    const sClients = document.getElementById('stat-clients');
-    if (sProjects) { sProjects.setAttribute('data-count', data.profile.heroStats.projects); sProjects.textContent = data.profile.heroStats.projects; }
-    if (sExp) { sExp.setAttribute('data-count', data.profile.heroStats.experience); sExp.textContent = data.profile.heroStats.experience; }
-    if (sClients) { sClients.setAttribute('data-count', data.profile.heroStats.clients); sClients.textContent = data.profile.heroStats.clients; }
+    const sPrs = document.getElementById('stat-prs');
+    const sRepos = document.getElementById('stat-repos');
+    if (sProjects && data.profile.heroStats.projects != null) {
+      sProjects.setAttribute('data-count', data.profile.heroStats.projects);
+      sProjects.textContent = data.profile.heroStats.projects;
+    }
+    if (sPrs && data.profile.heroStats.prs != null) {
+      sPrs.setAttribute('data-count', data.profile.heroStats.prs);
+      sPrs.textContent = data.profile.heroStats.prs;
+    }
+    if (sRepos && data.profile.heroStats.repos != null) {
+      sRepos.setAttribute('data-count', data.profile.heroStats.repos);
+      sRepos.textContent = data.profile.heroStats.repos;
+    }
   }
 
   // Nav Logo Initials
@@ -771,105 +812,197 @@ function renderPortfolioContent(data) {
   const aboutBio1El = document.getElementById('about-bio-1');
   const aboutBio2El = document.getElementById('about-bio-2');
   const aboutBadgeEl = document.getElementById('about-exp-badge');
+  const aboutSubEl = document.getElementById('about-exp-subtext');
 
-  if (aboutIntroEl && data.about.intro) aboutIntroEl.innerHTML = data.about.intro.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  if (aboutBio1El && data.about.bio1) aboutBio1El.innerHTML = data.about.bio1.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  if (aboutBio2El && data.about.bio2) aboutBio2El.innerHTML = data.about.bio2;
+  if (aboutIntroEl && data.about.intro) {
+    aboutIntroEl.innerHTML = data.about.intro.includes('<') ? data.about.intro : formatRichInline(data.about.intro);
+  }
+  if (aboutBio1El && data.about.bio1) {
+    aboutBio1El.innerHTML = data.about.bio1.includes('<') ? data.about.bio1 : formatRichInline(data.about.bio1);
+  }
+  if (aboutBio2El && data.about.bio2) {
+    aboutBio2El.innerHTML = data.about.bio2.includes('<') ? data.about.bio2 : formatRichInline(data.about.bio2);
+  }
   if (aboutBadgeEl && data.about.yearsBadge) aboutBadgeEl.textContent = data.about.yearsBadge;
+  if (aboutSubEl && data.about.badgeSubtext) aboutSubEl.innerHTML = data.about.badgeSubtext;
 
-  // 3. Projects Grid
-  const projectsGrid = document.getElementById('projects-grid');
-  if (projectsGrid && data.projects && data.projects.length) {
-    projectsGrid.innerHTML = data.projects.map((proj, idx) => `
-      <article class="project-card reveal reveal-tilt" style="--item-idx: ${idx}" id="${proj.id || 'proj-' + idx}">
-        <div class="project-image-wrap">
-          <img src="${proj.image || 'project1.jpg'}" alt="${proj.title}" loading="lazy" onerror="this.src='project1.jpg'" />
-          <div class="project-overlay">
-            <div class="project-links-overlay">
-              <a href="${proj.demoLink || '#'}" class="overlay-link" target="_blank" rel="noopener">Live Demo ↗</a>
-              <a href="${proj.codeLink || '#'}" class="overlay-link" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-          </div>
-          <span class="project-number">${String(idx + 1).padStart(2, '0')}</span>
+  // 3. Skills Grid (Evidence-Linked Skills)
+  const skillsGrid = document.getElementById('skills-grid');
+  if (skillsGrid && data.skills && data.skills.length) {
+    skillsGrid.innerHTML = data.skills.map((cat, i) => `
+      <article class="skill-category reveal ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'}" style="--item-idx: ${i}" id="skill-cat-${i}">
+        <div class="skill-category-header">
+          <span class="skill-cat-icon" aria-hidden="true">${escapeHtml(cat.icon || '⚡')}</span>
+          <h3>${escapeHtml(cat.category)}</h3>
         </div>
-        <div class="project-info">
-          <div class="project-tags">
-            ${(proj.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
-          </div>
-          <h3 class="project-title">${proj.title}</h3>
-          <p class="project-desc">${proj.desc}</p>
-          <div class="project-links">
-            <a href="${proj.demoLink || '#'}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Live Demo ↗</a>
-            <a href="${proj.codeLink || '#'}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Code</a>
-          </div>
-        </div>
+        <ul class="linked-skill-list" role="list">
+          ${(cat.items || []).map(item => `
+            <li class="linked-skill-item">
+              <a href="${safeUrl(item.url, 'https://github.com/Aryan1371')}" target="_blank" rel="noopener noreferrer" class="linked-skill-anchor">
+                <span class="linked-skill-main">
+                  <span class="linked-skill-name">${escapeHtml(item.name)}</span>
+                  <span class="linked-skill-evidence">${escapeHtml(item.evidence || 'View Applied Code')}</span>
+                </span>
+                <span class="linked-skill-arrow" aria-hidden="true">Code / PR ↗</span>
+              </a>
+            </li>
+          `).join('')}
+        </ul>
       </article>
     `).join('');
   }
 
-  // 4. Skills Grid
-  const skillsGrid = document.getElementById('skills-grid');
-  if (skillsGrid && data.skills && data.skills.length) {
-    const categoriesHtml = data.skills.map((cat, i) => `
-      <div class="skill-category reveal ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'}" style="--item-idx: ${i}" id="skill-cat-${i}">
-        <div class="skill-category-header">
-          <span class="skill-cat-icon">${cat.icon || '⚡'}</span>
-          <h3>${cat.category}</h3>
-        </div>
-        <div class="skill-items">
-          ${(cat.items || []).map(item => `
-            <div class="skill-item">
-              <span class="skill-name">${item.name}</span>
-              <div class="skill-bar"><div class="skill-fill animated" style="--level: ${item.level}%"></div></div>
-              <span class="skill-pct">${item.level}%</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `).join('');
-
-    const softSkillsHtml = data.softSkills && data.softSkills.length ? `
-      <div class="skill-category reveal reveal-left" style="--item-idx: ${(data.skills || []).length}" id="skills-soft">
-        <div class="skill-category-header">
-          <span class="skill-cat-icon">🎯</span>
-          <h3>Core Competencies</h3>
-        </div>
-        <div class="soft-skills-grid">
-          ${data.softSkills.map(s => `<span class="soft-skill-badge">${s}</span>`).join('')}
-        </div>
-      </div>
-    ` : '';
-
-    skillsGrid.innerHTML = categoriesHtml + softSkillsHtml;
+  // 4. S&AI Open-Source Contributions
+  if (data.contributionsRepo) {
+    const repoNameEl = document.getElementById('contrib-repo-name');
+    const repoDescEl = document.getElementById('contrib-repo-desc');
+    const allPrsBtn = document.getElementById('contrib-all-prs-btn');
+    const forkBtn = document.getElementById('contrib-fork-btn');
+    if (repoNameEl) {
+      repoNameEl.textContent = `${data.contributionsRepo.name} ↗`;
+      repoNameEl.setAttribute('href', data.contributionsRepo.url);
+    }
+    if (repoDescEl && data.contributionsRepo.description) {
+      repoDescEl.textContent = data.contributionsRepo.description;
+    }
+    if (allPrsBtn && data.contributionsRepo.allPrsUrl) {
+      allPrsBtn.setAttribute('href', data.contributionsRepo.allPrsUrl);
+    }
+    if (forkBtn && data.contributionsRepo.forkUrl) {
+      forkBtn.setAttribute('href', data.contributionsRepo.forkUrl);
+    }
   }
 
-  // 5. Contact Info
+  const contribTbody = document.getElementById('contributions-tbody');
+  if (contribTbody && data.contributions && data.contributions.length) {
+    contribTbody.innerHTML = data.contributions.map(pr => `
+      <tr>
+        <th scope="row" data-label="Task ID">
+          <span class="task-id-badge">${escapeHtml(pr.taskId)}</span>
+        </th>
+        <td data-label="PR &amp; Issue">
+          <div class="pr-links-cell">
+            <a href="${safeUrl(pr.prUrl)}" target="_blank" rel="noopener noreferrer" class="pr-link-pill">
+              PR #${escapeHtml(pr.prNumber)} ↗
+            </a>
+            <a href="${safeUrl(pr.issueUrl)}" target="_blank" rel="noopener noreferrer" class="issue-link-pill">
+              Issue #${escapeHtml(pr.issueNumber)} ↗
+            </a>
+            <span class="pr-title-sub">${escapeHtml(pr.title)}</span>
+          </div>
+        </td>
+        <td data-label="Code Modifications">${escapeHtml(pr.modifications)}</td>
+        <td data-label="Technical Rationale">${escapeHtml(pr.rationale)}</td>
+      </tr>
+    `).join('');
+  }
+
+  // 5. Projects Grid
+  const projectsGrid = document.getElementById('projects-grid');
+  if (projectsGrid && data.projects && data.projects.length) {
+    projectsGrid.innerHTML = data.projects.map((proj, idx) => {
+      const hasDemo = proj.demoLink && proj.demoLink !== '#';
+      const hasDocs = proj.docsLink && proj.docsLink !== '#';
+      return `
+        <article class="project-card reveal reveal-tilt" style="--item-idx: ${idx}" id="${escapeHtml(proj.id || 'proj-' + idx)}">
+          <div class="project-image-wrap">
+            <img src="${escapeHtml(proj.image || 'project1.jpg')}" alt="${escapeHtml(proj.title)} project preview" loading="lazy" width="600" height="220" onerror="this.src='project1.jpg'" />
+            <div class="project-overlay">
+              <div class="project-links-overlay">
+                ${hasDemo ? `<a href="${safeUrl(proj.demoLink)}" class="overlay-link" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : ''}
+                <a href="${safeUrl(proj.codeLink)}" class="overlay-link" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+            <span class="project-number">${String(idx + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              ${(proj.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+            ${proj.subtitle ? `<p class="project-subtitle">${escapeHtml(proj.subtitle)}</p>` : ''}
+            <dl class="project-rubric-dl">
+              ${proj.problem ? `<div><dt>Problem</dt><dd>${escapeHtml(proj.problem)}</dd></div>` : ''}
+              ${proj.architecture ? `<div><dt>Architecture</dt><dd>${escapeHtml(proj.architecture)}</dd></div>` : ''}
+              ${proj.contribution ? `<div><dt>Contribution</dt><dd>${escapeHtml(proj.contribution)}</dd></div>` : ''}
+              ${!proj.problem && proj.desc ? `<div><dt>Overview</dt><dd>${escapeHtml(proj.desc)}</dd></div>` : ''}
+            </dl>
+            <div class="project-links">
+              <a href="${safeUrl(proj.codeLink)}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              ${hasDemo ? `<a href="${safeUrl(proj.demoLink)}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : ''}
+              ${hasDocs ? `<a href="${safeUrl(proj.docsLink)}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Docs / Entry ↗</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // 6. Education & Achievements
+  const eduList = document.getElementById('education-list');
+  if (eduList && data.education && data.education.length) {
+    eduList.innerHTML = data.education.map(item => `
+      <article class="edu-card">
+        <span class="edu-period">${escapeHtml(item.period)}</span>
+        <h4 class="edu-degree">${escapeHtml(item.degree)}</h4>
+        <p class="edu-institution">${escapeHtml(item.institution)}</p>
+        ${item.details ? `<p class="edu-details">${escapeHtml(item.details)}</p>` : ''}
+      </article>
+    `).join('');
+  }
+
+  const achList = document.getElementById('achievements-list');
+  if (achList && data.achievements && data.achievements.length) {
+    achList.innerHTML = data.achievements.map(ach => `
+      <article class="ach-card">
+        <div class="ach-meta-row">
+          <span class="ach-date">${escapeHtml(ach.date)}</span>
+          <span class="ach-status ${ach.status === 'Verified' ? 'status-verified' : 'status-progress'}">${escapeHtml(ach.status)}</span>
+        </div>
+        <h4 class="ach-title">${escapeHtml(ach.title)}</h4>
+        <p class="ach-issuer">${escapeHtml(ach.issuer)}</p>
+        <p class="ach-desc">${escapeHtml(ach.description)}</p>
+        ${ach.proofUrl ? `<a href="${safeUrl(ach.proofUrl)}" target="_blank" rel="noopener noreferrer" class="ach-proof-link">${escapeHtml(ach.proofLabel || 'Verify ↗')}</a>` : ''}
+      </article>
+    `).join('');
+  }
+
+  // 7. Contact Info
   if (data.contact) {
     const emailVal = document.getElementById('contact-email-val');
     const locVal = document.getElementById('contact-location-val');
-    const statusVal = document.getElementById('contact-status-val');
     const emailLink = document.getElementById('email-link');
 
     if (emailVal) emailVal.textContent = data.contact.email;
     if (locVal) locVal.textContent = data.contact.location;
-    if (statusVal) statusVal.textContent = data.contact.status;
     if (emailLink) emailLink.setAttribute('href', `mailto:${data.contact.email}`);
   }
 
-  // 6. Social Links
+  // 8. Social Links
   if (data.social) {
     const gh = document.getElementById('social-github');
+    const ghContact = document.getElementById('github-contact-link');
+    const ghVal = document.getElementById('contact-github-val');
     const li = document.getElementById('social-linkedin');
-    const tw = document.getElementById('social-twitter');
-    if (gh && data.social.github) gh.setAttribute('href', data.social.github);
-    if (li && data.social.linkedin) li.setAttribute('href', data.social.linkedin);
-    if (tw && data.social.twitter) tw.setAttribute('href', data.social.twitter);
+    const liContact = document.getElementById('linkedin-contact-link');
+    const liFooter = document.getElementById('footer-linkedin');
+
+    if (data.social.github) {
+      if (gh) gh.setAttribute('href', data.social.github);
+      if (ghContact) ghContact.setAttribute('href', data.social.github);
+      if (ghVal) ghVal.textContent = data.social.github.replace(/^https?:\/\//, '');
+    }
+    if (data.social.linkedin) {
+      if (li) li.setAttribute('href', data.social.linkedin);
+      if (liContact) liContact.setAttribute('href', data.social.linkedin);
+      if (liFooter) liFooter.setAttribute('href', data.social.linkedin);
+    }
   }
 
-  // 7. Footer
+  // 9. Footer
   const footerCopy = document.getElementById('footer-copy');
   if (footerCopy && data.profile.name) {
-    footerCopy.innerHTML = `&copy; ${new Date().getFullYear()} ${data.profile.name}. Crafted with ❤️ and Cyberpunk Precision.`;
+    footerCopy.innerHTML = `&copy; ${new Date().getFullYear()} ${escapeHtml(data.profile.name)} (Aryan1371). Built for NST &middot; ADYPU Portfolio Evaluation.`;
   }
 
   // Re-bind observers
@@ -919,23 +1052,18 @@ class OwnerAdminManager {
     const tabs = this.modal.querySelectorAll('.admin-tab');
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
         this.modal.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
         const target = tab.getAttribute('data-tab');
         const panel = document.getElementById(target);
         if (panel) panel.classList.add('active');
       });
     });
-
-    // Skill slider feedback
-    const skillRange = document.getElementById('new-skill-level');
-    const skillVal = document.getElementById('skill-level-val');
-    if (skillRange && skillVal) {
-      skillRange.addEventListener('input', () => {
-        skillVal.textContent = `${skillRange.value}%`;
-      });
-    }
 
     // Add Skill Action
     const addSkillBtn = document.getElementById('add-skill-btn');
@@ -997,43 +1125,46 @@ class OwnerAdminManager {
   }
 
   openModal() {
+    this.lastFocused = document.activeElement;
     this.currentData = window.PortfolioStore ? window.PortfolioStore.get() : null;
     this.populateForms();
     this.modal.classList.add('open');
     this.modal.setAttribute('aria-hidden', 'false');
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) mainEl.setAttribute('inert', '');
     document.body.style.overflow = 'hidden';
+    if (this.closeBtn) this.closeBtn.focus();
   }
 
   closeModal() {
     this.modal.classList.remove('open');
     this.modal.setAttribute('aria-hidden', 'true');
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) mainEl.removeAttribute('inert');
     document.body.style.overflow = '';
+    if (this.lastFocused && typeof this.lastFocused.focus === 'function') {
+      this.lastFocused.focus();
+    } else if (this.toggleBtn) {
+      this.toggleBtn.focus();
+    }
   }
 
   populateForms() {
     if (!this.currentData) return;
     const d = this.currentData;
 
-    // Profile fields
     const nameInput = document.getElementById('edit-name');
     const roleInput = document.getElementById('edit-role');
     const badgeInput = document.getElementById('edit-badge');
     const typedInput = document.getElementById('edit-typed');
     const taglineInput = document.getElementById('edit-tagline');
-    const statP = document.getElementById('edit-stat-projects');
-    const statE = document.getElementById('edit-stat-experience');
-    const statC = document.getElementById('edit-stat-clients');
 
     if (nameInput) nameInput.value = d.profile.name || '';
     if (roleInput) roleInput.value = d.profile.role || '';
     if (badgeInput) badgeInput.value = d.profile.badge || '';
     if (typedInput) typedInput.value = (d.profile.typedWords || []).join(', ');
     if (taglineInput) taglineInput.value = d.profile.tagline || '';
-    if (statP && d.profile.heroStats) statP.value = d.profile.heroStats.projects;
-    if (statE && d.profile.heroStats) statE.value = d.profile.heroStats.experience;
-    if (statC && d.profile.heroStats) statC.value = d.profile.heroStats.clients;
 
-    // About fields
     const aboutIntro = document.getElementById('edit-about-intro');
     const aboutBio1 = document.getElementById('edit-about-bio1');
     const aboutBio2 = document.getElementById('edit-about-bio2');
@@ -1042,20 +1173,16 @@ class OwnerAdminManager {
     if (aboutBio1) aboutBio1.value = d.about.bio1 || '';
     if (aboutBio2) aboutBio2.value = d.about.bio2 || '';
 
-    // Contact fields
     const emailInput = document.getElementById('edit-email');
     const locInput = document.getElementById('edit-location');
     const ghInput = document.getElementById('edit-github');
     const liInput = document.getElementById('edit-linkedin');
-    const twInput = document.getElementById('edit-twitter');
 
     if (emailInput && d.contact) emailInput.value = d.contact.email || '';
     if (locInput && d.contact) locInput.value = d.contact.location || '';
     if (ghInput && d.social) ghInput.value = d.social.github || '';
     if (liInput && d.social) liInput.value = d.social.linkedin || '';
-    if (twInput && d.social) twInput.value = d.social.twitter || '';
 
-    // Render Manage Lists
     this.renderSkillsManagerList();
     this.renderProjectsManagerList();
   }
@@ -1070,8 +1197,8 @@ class OwnerAdminManager {
         itemsHtml += `
           <div class="admin-item-card">
             <div class="admin-item-meta">
-              <strong>${item.name} (${item.level}%)</strong>
-              <small>${cat.category}</small>
+              <strong>${escapeHtml(item.name)}</strong>
+              <small>${escapeHtml(cat.category)} · ${escapeHtml(item.url || '')}</small>
             </div>
             <button type="button" class="admin-del-btn" data-cat="${catIdx}" data-item="${itemIdx}">Delete ✕</button>
           </div>
@@ -1094,16 +1221,16 @@ class OwnerAdminManager {
   addNewSkill() {
     const catSelect = document.getElementById('new-skill-cat');
     const nameInput = document.getElementById('new-skill-name');
-    const levelRange = document.getElementById('new-skill-level');
+    const urlInput = document.getElementById('new-skill-url');
 
     if (!nameInput || !nameInput.value.trim()) {
       alert('Please enter a skill name.');
       return;
     }
 
-    const catName = catSelect ? catSelect.value : 'Frontend & UI';
+    const catName = catSelect ? catSelect.value : 'Languages';
     const skillName = nameInput.value.trim();
-    const level = parseInt(levelRange.value, 10) || 85;
+    const url = urlInput && urlInput.value.trim() ? urlInput.value.trim() : 'https://github.com/Aryan1371';
 
     let categoryObj = this.currentData.skills.find(c => c.category === catName);
     if (!categoryObj) {
@@ -1111,10 +1238,11 @@ class OwnerAdminManager {
       this.currentData.skills.push(categoryObj);
     }
 
-    categoryObj.items.push({ name: skillName, level });
+    categoryObj.items.push({ name: skillName, evidence: 'GitHub Code / PR Evidence', url });
     nameInput.value = '';
+    if (urlInput) urlInput.value = '';
     this.renderSkillsManagerList();
-    this.showStatus(`+ Added skill: ${skillName}`);
+    this.showStatus(`+ Added linked skill: ${skillName}`);
   }
 
   renderProjectsManagerList() {
@@ -1176,15 +1304,11 @@ class OwnerAdminManager {
   }
 
   saveChanges() {
-    // Gather all inputs from forms
     const name = document.getElementById('edit-name')?.value.trim();
     const role = document.getElementById('edit-role')?.value.trim();
     const badge = document.getElementById('edit-badge')?.value.trim();
     const typed = document.getElementById('edit-typed')?.value;
     const tagline = document.getElementById('edit-tagline')?.value.trim();
-    const statP = parseInt(document.getElementById('edit-stat-projects')?.value, 10);
-    const statE = parseInt(document.getElementById('edit-stat-experience')?.value, 10);
-    const statC = parseInt(document.getElementById('edit-stat-clients')?.value, 10);
 
     if (name) this.currentData.profile.name = name;
     if (role) this.currentData.profile.role = role;
@@ -1192,11 +1316,6 @@ class OwnerAdminManager {
     if (typed) this.currentData.profile.typedWords = typed.split(',').map(s => s.trim()).filter(Boolean);
     if (tagline) this.currentData.profile.tagline = tagline;
 
-    if (!isNaN(statP) && !isNaN(statE) && !isNaN(statC)) {
-      this.currentData.profile.heroStats = { projects: statP, experience: statE, clients: statC };
-    }
-
-    // About
     const intro = document.getElementById('edit-about-intro')?.value.trim();
     const bio1 = document.getElementById('edit-about-bio1')?.value.trim();
     const bio2 = document.getElementById('edit-about-bio2')?.value.trim();
@@ -1204,21 +1323,16 @@ class OwnerAdminManager {
     if (bio1) this.currentData.about.bio1 = bio1;
     if (bio2) this.currentData.about.bio2 = bio2;
 
-    // Contact
     const email = document.getElementById('edit-email')?.value.trim();
     const loc = document.getElementById('edit-location')?.value.trim();
     if (email) this.currentData.contact.email = email;
     if (loc) this.currentData.contact.location = loc;
 
-    // Social
     const gh = document.getElementById('edit-github')?.value.trim();
     const li = document.getElementById('edit-linkedin')?.value.trim();
-    const tw = document.getElementById('edit-twitter')?.value.trim();
     if (gh) this.currentData.social.github = gh;
     if (li) this.currentData.social.linkedin = li;
-    if (tw) this.currentData.social.twitter = tw;
 
-    // Save to localStorage & trigger live update
     if (window.PortfolioStore) {
       window.PortfolioStore.set(this.currentData);
       this.showStatus('✓ CYBER-SYNC COMPLETE: Live content updated and saved!');
