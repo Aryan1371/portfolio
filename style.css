@@ -1772,11 +1772,10 @@ a.contact-detail-item:hover {
 ═══════════════════════════════════════════════ */
 .reveal {
   opacity: 0;
-  transform: translateY(40px) perspective(1000px) rotateX(4deg) scale(0.97);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.6s ease;
-  transition-delay: calc(var(--item-idx, 0) * 85ms);
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--item-idx, 0) * 60ms);
   will-change: opacity, transform;
 }
 .reveal.visible {
