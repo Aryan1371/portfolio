@@ -395,6 +395,9 @@ const DEFAULT_PORTFOLIO_DATA = {
 
 const STORAGE_KEY = 'portfolio_custom_data_v3';
 
+// Clear any stale cached data so the source-code version always loads fresh
+try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+
 const PortfolioStore = {
   get() {
     try {
