@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <title>Aryan Raj — Resume | B.Tech CS &amp; AI</title>
+  <meta name="description" content="One-page ATS-friendly resume of Aryan Raj (GitHub: Aryan1371) — 1st-year B.Tech CS &amp; AI undergraduate at Newton School of Technology, ADYPU Pune." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #f1f5f9;
+      --sheet-bg: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --accent-link: #1d4ed8;
+      --rule-color: #cbd5e1;
+      --rule-strong: #0f172a;
+      --bar-bg: rgba(15, 23, 42, 0.94);
+      --bar-ink: #f8fafc;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--page-bg);
+      color: var(--ink-primary);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      border-radius: 0.375rem;
+      background: var(--sheet-bg);
+      color: var(--ink-primary);
+      border: 2px solid var(--accent-link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, [tabindex="-1"]):focus-visible {
+      outline: 3px solid var(--accent-link);
+      outline-offset: 2px;
+    }
+
+    /* Screen Action Toolbar */
+    .toolbar-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bar-bg);
+      color: var(--bar-ink);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar-nav {
+      max-width: 56rem;
+      margin-inline: auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-block-size: 2.25rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 0.45rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--bar-ink);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .tool-btn-primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .tool-btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+    }
+
+    .toolbar-hint {
+      font-size: 0.8125rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Sheet Wrapper */
+    .resume-wrapper {
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .resume-sheet {
+      width: 100%;
+      max-width: 52rem;
+      min-width: 0;
+      margin-inline: auto;
+      background: var(--sheet-bg);
+      padding: 2rem 2.4rem;
+      border-radius: 0.375rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      overflow-wrap: anywhere;
+    }
+
+    /* Resume Header */
+    .resume-top {
+      text-align: center;
+      padding-bottom: 0.55rem;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-bottom: 0.6rem;
+    }
+
+    .resume-name {
+      margin: 0;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    .resume-role-line {
+      margin: 0.2rem 0 0.3rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .contact-list li:not(:last-child)::after {
+      content: "•";
+      margin-inline-start: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .resume-sheet a {
+      color: var(--accent-link);
+      text-decoration: none;
+    }
+
+    .resume-sheet a:hover {
+      text-decoration: underline;
+    }
+
+    /* Summary */
+    .summary-text {
+      margin: 0 0 0.6rem;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    /* Sections */
+    .resume-section {
+      margin-bottom: 0.65rem;
+    }
+
+    .resume-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      margin: 0 0 0.35rem;
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid var(--rule-color);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 0.45rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem 0.75rem;
+    }
+
+    .entry-row > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .entry-subtitle {
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .entry-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .entry-stack {
+      margin: 0.08rem 0 0.18rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .entry-stack strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .entry-bullets {
+      margin: 0.15rem 0 0;
+      padding-inline-start: 1.15rem;
+      font-size: 0.82rem;
+      line-height: 1.37;
+      color: var(--ink-secondary);
+    }
+
+    .entry-bullets li:not(:last-child) {
+      margin-bottom: 0.14rem;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    /* Skills Table-like List */
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.82rem;
+      line-height: 1.37;
+      color: var(--ink-secondary);
+    }
+
+    .skills-list strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .course-list {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      font-size: 0.82rem;
+      line-height: 1.37;
+      color: var(--ink-secondary);
+    }
+
+    .course-list li:not(:last-child) {
+      margin-bottom: 0.14rem;
+    }
+
+    @media (max-width: 40em) {
+      .resume-sheet {
+        padding: 1.25rem 1rem;
+      }
+
+      .contact-list li:not(:last-child)::after {
+        content: "";
+        margin-inline-start: 0;
+      }
+
+      .contact-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool-btn {
+        transition: none;
+      }
+    }
+
+    /* Exact 1-Page A4 Print Stylesheet */
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 9.2pt;
+        line-height: 1.3;
+      }
+
+      .toolbar-header,
+      .skip-link {
+        display: none !important;
+      }
+
+      .resume-wrapper {
+        padding: 0;
+        margin: 0;
+      }
+
+      .resume-sheet {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .resume-top {
+        padding-bottom: 4pt;
+        margin-bottom: 5pt;
+      }
+
+      .resume-name {
+        font-size: 17pt;
+        color: #000000;
+      }
+
+      .resume-role-line {
+        font-size: 8.8pt;
+        margin: 1.5pt 0 2.5pt;
+      }
+
+      .contact-list {
+        font-size: 8.3pt;
+        gap: 0 0.65rem;
+      }
+
+      .summary-text {
+        font-size: 8.6pt;
+        line-height: 1.32;
+        margin-bottom: 5pt;
+      }
+
+      .resume-section {
+        margin-bottom: 6.5pt;
+        break-inside: avoid;
+      }
+
+      .section-heading {
+        font-size: 9pt;
+        margin-bottom: 3.5pt;
+        padding-bottom: 1.5pt;
+        color: #000000;
+      }
+
+      .entry {
+        margin-bottom: 4.5pt;
+        break-inside: avoid;
+      }
+
+      .entry-title {
+        font-size: 8.85pt;
+        color: #000000;
+      }
+
+      .entry-meta {
+        font-size: 7.75pt;
+      }
+
+      .entry-stack {
+        font-size: 8.05pt;
+      }
+
+      .entry-bullets,
+      .skills-list,
+      .course-list {
+        font-size: 8.4pt;
+        line-height: 1.29;
+      }
+
+      .entry-bullets li:not(:last-child),
+      .course-list li:not(:last-child) {
+        margin-bottom: 1.5pt;
+      }
+
+      .skills-list {
+        gap: 1.5pt;
+      }
+
+      .resume-sheet a {
+        color: #1d4ed8;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to resume content</a>
+
+  <header class="toolbar-header">
+    <nav class="toolbar-nav" aria-label="Resume actions">
+      <div class="toolbar-actions">
+        <a href="index.html" class="tool-btn">← Back to Portfolio</a>
+        <a href="Aryan_Raj_Resume.pdf" download="Aryan_Raj_Resume.pdf" class="tool-btn tool-btn-primary">⬇ Download PDF</a>
+        <button type="button" class="tool-btn" id="print-resume-btn">🖨 Print / Save PDF</button>
+      </div>
+      <p class="toolbar-hint">ATS-Friendly 1-Page Format · Synced with Portfolio Data</p>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="resume-wrapper">
+    <article class="resume-sheet" aria-label="Resume of Aryan Raj">
+      <div class="resume-top">
+        <h1 class="resume-name">Aryan Raj</h1>
+        <p class="resume-role-line">B.Tech Computer Science &amp; AI (1st Year) · Target Roles: Software Engineering &amp; AI/ML Intern</p>
+        <ul class="contact-list" role="list">
+          <li>Pune, India</li>
+          <li><a href="mailto:a1371rya@gmail.com">a1371rya@gmail.com</a></li>
+          <li><a href="https://github.com/Aryan1371" target="_blank" rel="noopener noreferrer">github.com/Aryan1371</a></li>
+          <li><a href="https://aryan1371.github.io/portfolio/" target="_blank" rel="noopener noreferrer">aryan1371.github.io/portfolio</a></li>
+        </ul>
+      </div>
+
+      <p class="summary-text">
+        First-year B.Tech Computer Science &amp; AI undergraduate at Newton School of Technology (ADYPU), Pune, building full-stack web applications (Python, FastAPI, React, TypeScript), interactive LLM visualization tools, and Chrome extensions. Contributed 10 Playwright end-to-end testing, accessibility, and XSS-prevention pull requests to <span class="mono">S-AI-Projects/css-examples</span>.
+      </p>
+
+      <section class="resume-section" aria-labelledby="heading-education">
+        <h2 id="heading-education" class="section-heading">Education</h2>
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">Newton School of Technology, Ajeenkya DY Patil University (ADYPU) <span class="entry-subtitle">— Pune, India</span></h3>
+            <span class="entry-meta">2026 – Expected May 2030</span>
+          </div>
+          <div class="entry-row">
+            <span class="entry-stack"><strong>B.Tech in Computer Science &amp; Artificial Intelligence</strong> (1st Year) · Batch: Turing · Lab Batch: Lambda · ID: <span class="mono">E26B07F0733</span></span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">Senior Secondary (Class XII) <span class="entry-subtitle">— Higher Secondary Board</span></h3>
+            <span class="entry-meta">Completed (Passed)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="heading-opensource">
+        <h2 id="heading-opensource" class="section-heading">Open-Source Contributions</h2>
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">
+              Contributor — <a href="https://github.com/S-AI-Projects/css-examples/pulls?q=is%3Apr+author%3AAryan1371" target="_blank" rel="noopener noreferrer">S&amp;AI-Projects / css-examples</a>
+              <span class="entry-subtitle">(10 Pull Requests #91–#100 · Issues #41–#50)</span>
+            </h3>
+            <span class="entry-meta">Nov 2026</span>
+          </div>
+          <ul class="entry-bullets">
+            <li><strong>Accessibility &amp; Responsive Layouts (PRs #91, #92, #97, #100):</strong> Implemented <span class="mono">:focus-visible</span> keyboard outlines, skip-to-content links, semantic <span class="mono">&lt;main&gt;</span> landmarks, <span class="mono">prefers-reduced-motion</span> rules, and <span class="mono">@supports</span> progressive fallbacks; verified zero overflow across <span class="mono">360×800</span> and <span class="mono">1280×800</span> viewports.</li>
+            <li><strong>Security, Determinism &amp; Regression QA (PRs #93–#96, #98, #99):</strong> Authored Playwright suites testing DOM XSS prevention via <span class="mono">.textContent</span>, idempotent <span class="mono">window.__demo_initialized</span> init guards, explicit image dimensions to eliminate CLS, asset-failure fallbacks, CodeMirror walkthroughs, and fixture-based layout regression detection.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="heading-projects">
+        <h2 id="heading-projects" class="section-heading">Technical Projects</h2>
+
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">TrustShield AI <span class="entry-subtitle">— Full-Stack Cybersecurity &amp; Anti-Fraud Platform</span></h3>
+            <span class="entry-meta"><a href="https://github.com/Aryan1371/TrustShield-Ai" target="_blank" rel="noopener noreferrer">github.com/Aryan1371/TrustShield-Ai</a></span>
+          </div>
+          <p class="entry-stack"><strong>Stack:</strong> Python, FastAPI, SQLAlchemy, React 18, Vite, Tailwind CSS, Recharts, PyTesseract, Pillow, ReportLab, Chrome Manifest V3</p>
+          <ul class="entry-bullets">
+            <li>Built a bilingual (English/Hindi) verification platform addressing SMS/WhatsApp phishing, fraudulent UPI/payment screenshots, and misinformation.</li>
+            <li>Architected a 12-module FastAPI + SQLAlchemy backend (PyJWT/Bcrypt auth, PyTesseract + Pillow OCR pipeline, ReportLab PDF export), React dashboard, admin moderation center, and Chrome MV3 extension (<span class="mono">browser-extension/</span>) for active-tab URL scanning.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">Groq LLM Studio &amp; Lab <span class="entry-subtitle">— Real-Time Inference &amp; Transformer Visualizer</span></h3>
+            <span class="entry-meta"><a href="https://github.com/Aryan1371/llm-playground" target="_blank" rel="noopener noreferrer">github.com/Aryan1371/llm-playground</a></span>
+          </div>
+          <p class="entry-stack"><strong>Stack:</strong> JavaScript (ES6+), React 18, Vite, Tailwind CSS, Three.js, Groq Cloud API (SSE Streaming)</p>
+          <ul class="entry-bullets">
+            <li>Developed a client-side React 18 lab integrating Groq Cloud REST and SSE streaming inference with live tokens/sec telemetry and hyperparameter controls.</li>
+            <li>Engineered an interactive BPE tokenizer lab with vocabulary slider, a Three.js 3D semantic vector space explorer, and an SVG Bézier Q/K softmax attention visualizer.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">Topic Tree Tracker <span class="entry-subtitle">— Interactive Syllabus Graph &amp; Study Workflow App</span></h3>
+            <span class="entry-meta"><a href="https://github.com/Aryan1371/topic-tree-tracker" target="_blank" rel="noopener noreferrer">github.com/Aryan1371/topic-tree-tracker</a></span>
+          </div>
+          <p class="entry-stack"><strong>Stack:</strong> TypeScript, React 18, React Flow (<span class="mono">@xyflow/react</span>), Dagre, Tailwind CSS, Vite, Vercel</p>
+          <ul class="entry-bullets">
+            <li>Architected a TypeScript + React 18 syllabus graph using React Flow and Dagre directed-graph auto-layout with custom <span class="mono">TopicNode</span> and <span class="mono">BranchEdge</span> renderers to track prerequisite dependencies.</li>
+            <li>Implemented TypeScript state contexts, syllabus and quiz generators, focus timer, study planner, and URL-hash tree sharing (<span class="mono">cloudSync.ts</span>).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <h3 class="entry-title">NeuroParse Studio (Tokeniser) <span class="entry-subtitle">— Browser-Native LLM Tokenizer &amp; 3D PCA Explorer</span></h3>
+            <span class="entry-meta">
+              <a href="https://github.com/Aryan1371/tokeniser" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+              <a href="https://aryan1371.github.io/tokeniser/" target="_blank" rel="noopener noreferrer">aryan1371.github.io/tokeniser</a>
+            </span>
+          </div>
+          <p class="entry-stack"><strong>Stack:</strong> HTML5, CSS3, JavaScript (ES6+), Plotly.js 3D WebGL, Power-Iteration PCA, GitHub Pages</p>
+          <ul class="entry-bullets">
+            <li>Created a zero-install browser NLP visualizer implementing greedy WordPiece, BPE simulation, character tokenization, UTF-8 hex byte inspection, and an N-gram next-token probability simulator.</li>
+            <li>Computed 64D character trigram vectors projected via custom Power-Iteration PCA onto an interactive Plotly.js 3D WebGL scatter plot; deployed live on GitHub Pages.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="heading-skills">
+        <h2 id="heading-skills" class="section-heading">Technical Skills</h2>
+        <ul class="skills-list" role="list">
+          <li><strong>Languages:</strong> Python, TypeScript, JavaScript (ES6+), HTML5 (Semantic Landmarks), CSS3 (<span class="mono">@supports</span>, Media Queries)</li>
+          <li><strong>Frontend &amp; Visualization:</strong> React 18, Vite, Tailwind CSS, React Flow (<span class="mono">@xyflow/react</span>), Dagre, Three.js (3D WebGL), Plotly.js, Recharts</li>
+          <li><strong>Backend, AI &amp; Browser:</strong> FastAPI, Uvicorn, SQLAlchemy, PyJWT, Bcrypt, Groq LPU &amp; SSE Streaming, PyTesseract OCR, Pillow, ReportLab, Chrome Manifest V3</li>
+          <li><strong>Testing, Accessibility &amp; Tooling:</strong> Playwright Browser E2E Testing, WCAG Keyboard &amp; Motion Accessibility, XSS Prevention (<span class="mono">.textContent</span>), Git, GitHub PRs, Vercel</li>
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="heading-coursework">
+        <h2 id="heading-coursework" class="section-heading">Coursework &amp; Milestones</h2>
+        <ul class="course-list">
+          <li><strong>Introduction to Generative AI</strong> — <a href="https://www.cloudskillsboost.google/course_templates/536" target="_blank" rel="noopener noreferrer">Google Cloud Skills Boost</a> (Nov 2026 – In Progress): Generative AI fundamentals and LLM foundations.</li>
+          <li><strong>ChatGPT Prompt Engineering for Developers</strong> — <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" rel="noopener noreferrer">DeepLearning.AI</a> (Nov 2026 – In Progress): Structured prompting and LLM application workflows.</li>
+          <li><strong>Verified Releases:</strong> 10 S&amp;AI-Projects PRs (#91–#100, Nov 23, 2026) and NeuroParse Studio live deployment on GitHub Pages (Nov 18, 2026).</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    'use strict';
+    const printBtn = document.getElementById('print-resume-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+  </script>
+</body>
+</html>
