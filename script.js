@@ -471,6 +471,9 @@ class Cyber3DCanvas {
   init() {
     this.handleResize();
     window.addEventListener('resize', () => this.handleResize());
+    if ('ResizeObserver' in window && this.canvas.parentElement) {
+      new ResizeObserver(() => this.handleResize()).observe(this.canvas.parentElement);
+    }
     this.createParticles();
     this.setupInteractivity();
     this.animate();
@@ -483,9 +486,9 @@ class Cyber3DCanvas {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = rect.width;
     this.height = rect.height;
-    this.canvas.width = this.width * dpr;
-    this.canvas.height = this.height * dpr;
-    this.ctx.scale(dpr, dpr);
+    this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
+    this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.cx = this.width / 2;
     this.cy = this.height / 2;
   }
