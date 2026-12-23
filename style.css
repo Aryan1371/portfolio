@@ -2619,3 +2619,294 @@ body.is-scrolling-fast .floating-orb {
     grid-template-columns: 1fr;
   }
 }
+
+/* ═══════════════════════════════════════════════
+   GALAXY TRACER CYBER CURSOR
+═══════════════════════════════════════════════ */
+@media (hover: hover) and (pointer: fine) {
+  html.galaxy-cursor-active,
+  html.galaxy-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.galaxy-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.galaxy-cursor-layer.is-visible {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .galaxy-cursor-layer {
+    display: none !important;
+  }
+}
+
+.galaxy-cursor-trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.galaxy-cursor-aura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, width, height, opacity;
+  filter: blur(10px);
+  opacity: 0.5;
+  background: radial-gradient(
+    circle,
+    rgba(0, 245, 255, 0.26) 0%,
+    rgba(168, 85, 247, 0.14) 38%,
+    rgba(6, 8, 18, 0) 70%
+  );
+  transition: width 0.22s ease, height 0.22s ease, opacity 0.22s ease;
+}
+
+.galaxy-cursor-layer.is-interactive .galaxy-cursor-aura {
+  width: 195px;
+  height: 195px;
+  opacity: 0.8;
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 127, 0.28) 0%,
+    rgba(168, 85, 247, 0.2) 34%,
+    rgba(0, 245, 255, 0.08) 58%,
+    rgba(6, 8, 18, 0) 70%
+  );
+}
+
+.galaxy-cursor-layer.is-text .galaxy-cursor-aura {
+  width: 112px;
+  height: 112px;
+  opacity: 0.26;
+}
+
+[data-theme="light"] .galaxy-cursor-aura {
+  opacity: 0.45;
+  background: radial-gradient(
+    circle,
+    rgba(2, 132, 199, 0.18) 0%,
+    rgba(124, 58, 237, 0.08) 40%,
+    rgba(248, 250, 252, 0) 70%
+  );
+}
+
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .galaxy-cursor-aura {
+  opacity: 0.65;
+  background: radial-gradient(
+    circle,
+    rgba(219, 39, 119, 0.18) 0%,
+    rgba(124, 58, 237, 0.11) 38%,
+    rgba(248, 250, 252, 0) 70%
+  );
+}
+
+.galaxy-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  pointer-events: none;
+  will-change: transform;
+  transition: width 0.12s ease, height 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.galaxy-cursor-layer.is-interactive .galaxy-cursor-dot {
+  background: var(--accent-pink);
+  box-shadow: 0 0 10px var(--accent-pink);
+}
+
+.galaxy-cursor-layer.is-pressed .galaxy-cursor-dot {
+  width: 4px;
+  height: 4px;
+}
+
+.galaxy-cursor-layer.is-text .galaxy-cursor-dot {
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+}
+
+[data-theme="light"] .galaxy-cursor-dot {
+  background: #0284c7;
+  box-shadow: 0 0 4px rgba(2, 132, 199, 0.35);
+}
+
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .galaxy-cursor-dot {
+  background: #db2777;
+  box-shadow: 0 0 5px rgba(219, 39, 119, 0.35);
+}
+
+.galaxy-cursor-reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.reticle-box {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  will-change: transform;
+  transition: width 0.16s cubic-bezier(0.16, 1, 0.3, 1), height 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.galaxy-cursor-layer.is-interactive .reticle-box {
+  width: 38px;
+  height: 38px;
+}
+
+.galaxy-cursor-layer.is-text .reticle-box {
+  width: 14px;
+  height: 24px;
+}
+
+.galaxy-cursor-layer.is-pressed .reticle-box {
+  width: 20px;
+  height: 20px;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  transition: border-color 0.15s ease;
+}
+
+.reticle-tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--accent-cyan);
+  border-left: 2px solid var(--accent-cyan);
+}
+
+.reticle-tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+}
+
+.reticle-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--accent-purple);
+  border-left: 2px solid var(--accent-purple);
+}
+
+.reticle-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--accent-purple);
+  border-right: 2px solid var(--accent-purple);
+}
+
+.galaxy-cursor-layer.is-interactive .reticle-tl,
+.galaxy-cursor-layer.is-interactive .reticle-tr {
+  border-color: var(--accent-pink);
+}
+
+.galaxy-cursor-layer.is-interactive .reticle-bl,
+.galaxy-cursor-layer.is-interactive .reticle-br {
+  border-color: var(--accent-cyan);
+}
+
+[data-theme="light"] .reticle-tl,
+[data-theme="light"] .reticle-tr {
+  border-color: #0284c7;
+}
+
+[data-theme="light"] .reticle-bl,
+[data-theme="light"] .reticle-br {
+  border-color: #7c3aed;
+}
+
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .reticle-tl,
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .reticle-tr {
+  border-color: #db2777;
+}
+
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .reticle-bl,
+[data-theme="light"] .galaxy-cursor-layer.is-interactive .reticle-br {
+  border-color: #0284c7;
+}
+
+.reticle-tag {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: #67e8f9;
+  background: rgba(6, 8, 18, 0.92);
+  border: 1px solid rgba(0, 245, 255, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.galaxy-cursor-layer.is-labeled .reticle-tag {
+  opacity: 1;
+}
+
+.galaxy-cursor-reticle.flip-tag-left .reticle-tag {
+  left: auto;
+  right: calc(100% + 10px);
+}
+
+[data-theme="light"] .reticle-tag {
+  background: rgba(15, 23, 42, 0.92);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.galaxy-cursor-burst {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-cyan);
+  pointer-events: none;
+  animation: galaxyCursorBurst 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="light"] .galaxy-cursor-burst {
+  border-color: #2563eb;
+}
+
+@keyframes galaxyCursorBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.3);
+    opacity: 0;
+  }
+}

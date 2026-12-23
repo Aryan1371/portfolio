@@ -2,9 +2,10 @@
  * script.js — Portfolio Interactive Logic & Cyberpunk Engine
  * Features:
  * 1. 3D Hologram Particle Sphere & Cyber-Ring Canvas (with Click Scatter & Mouse Tilt)
- * 2. Dynamic Content Rendering & Portfolio Data Binding
- * 3. Bidirectional Scroll Reveal, Top Progress Bar & Smart Navbar
- * 4. Theme Toggle & Contact Validation
+ * 2. Custom Galaxy Tracer Cyber Cursor (Reticle + Aura + Star Trail)
+ * 3. Dynamic Content Rendering & Portfolio Data Binding
+ * 4. Bidirectional Scroll Reveal, Top Progress Bar & Smart Navbar
+ * 5. Theme Toggle & Contact Validation
  */
 
 'use strict';
@@ -1056,7 +1057,312 @@ if (contactForm && formSuccess && submitBtn) {
 
 
 /* ═══════════════════════════════════════════════
-   10. INITIALIZATION ON DOM READY
+   10. GALAXY TRACER CYBER CURSOR (OPTION C)
+═══════════════════════════════════════════════ */
+class GalaxyTracerCursor {
+  constructor() {
+    this.layer = document.getElementById('galaxy-cursor-layer');
+    this.canvas = document.getElementById('galaxy-cursor-trail');
+    this.aura = document.getElementById('galaxy-cursor-aura');
+    this.dot = document.getElementById('galaxy-cursor-dot');
+    this.reticle = document.getElementById('galaxy-cursor-reticle');
+    this.reticleBox = document.getElementById('galaxy-reticle-box');
+    this.tag = document.getElementById('galaxy-reticle-tag');
+
+    if (!this.layer || !this.canvas || !this.aura || !this.dot || !this.reticle || !this.reticleBox || !this.tag) {
+      return;
+    }
+
+    this.finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    this.reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!this.finePointerMq.matches || this.reducedMotionMq.matches) {
+      return;
+    }
+
+    this.ctx = this.canvas.getContext('2d');
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    this.isVisible = false;
+    this.isPressed = false;
+    this.mode = 'idle';
+    this.particles = [];
+    this.rafId = null;
+    this.startTime = performance.now();
+    this.lastSparkX = -999;
+    this.lastSparkY = -999;
+
+    this.targetX = this.width / 2;
+    this.targetY = this.height / 2;
+    this.lagX = this.targetX;
+    this.lagY = this.targetY;
+    this.auraX = this.targetX;
+    this.auraY = this.targetY;
+
+    this.resizeCanvas();
+    this.bindEvents();
+  }
+
+  resizeCanvas() {
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = Math.max(1, Math.floor(this.width * this.dpr));
+    this.canvas.height = Math.max(1, Math.floor(this.height * this.dpr));
+    this.canvas.style.width = `${this.width}px`;
+    this.canvas.style.height = `${this.height}px`;
+    if (this.ctx) {
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
+  }
+
+  bindEvents() {
+    window.addEventListener('resize', () => this.resizeCanvas(), { passive: true });
+
+    this.reducedMotionMq.addEventListener('change', (e) => {
+      if (e.matches) this.deactivate();
+    });
+    this.finePointerMq.addEventListener('change', (e) => {
+      if (!e.matches) this.deactivate();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.stopLoop();
+        this.hide();
+      } else if (this.isVisible) {
+        this.startLoop();
+      }
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || this.reducedMotionMq.matches || !this.finePointerMq.matches) {
+        this.deactivate();
+        return;
+      }
+
+      this.targetX = e.clientX;
+      this.targetY = e.clientY;
+
+      if (!this.isVisible) {
+        this.lagX = this.targetX;
+        this.lagY = this.targetY;
+        this.auraX = this.targetX;
+        this.auraY = this.targetY;
+        this.show();
+      }
+
+      this.inspectTarget(e.target);
+      this.reticle.classList.toggle('flip-tag-left', this.targetX > this.width - 145);
+
+      const distMoved = Math.hypot(this.targetX - this.lastSparkX, this.targetY - this.lastSparkY);
+      if (distMoved >= 6) {
+        this.lastSparkX = this.targetX;
+        this.lastSparkY = this.targetY;
+        this.pushSpark(this.targetX, this.targetY);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || !this.isVisible) return;
+      this.isPressed = true;
+      this.layer.classList.add('is-pressed');
+      this.spawnBurst(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      if (this.isPressed) {
+        this.isPressed = false;
+        this.layer.classList.remove('is-pressed');
+      }
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      if (!this.isVisible) return;
+      const el = document.elementFromPoint(this.targetX, this.targetY);
+      if (el) this.inspectTarget(el);
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => this.hide());
+    window.addEventListener('blur', () => {
+      this.isPressed = false;
+      this.layer.classList.remove('is-pressed');
+      this.hide();
+    });
+  }
+
+  show() {
+    this.isVisible = true;
+    document.documentElement.classList.add('galaxy-cursor-active');
+    this.layer.classList.add('is-visible');
+    this.startLoop();
+  }
+
+  hide() {
+    this.isVisible = false;
+    this.layer.classList.remove('is-visible');
+    this.stopLoop();
+  }
+
+  deactivate() {
+    this.hide();
+    document.documentElement.classList.remove('galaxy-cursor-active');
+    this.particles = [];
+    if (this.ctx) {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+    }
+  }
+
+  resolveLabel(el) {
+    if (!el) return '';
+    if (el.id === 'view-prs-btn') return '10 PRs →';
+    if (el.id === 'view-work-btn') return 'PROJECTS';
+    if (el.id === 'theme-toggle') return 'THEME';
+    if (el.id === 'back-to-top') return 'TOP ↑';
+    if (el.id === 'submit-btn') return 'SEND';
+    if (el.classList.contains('pr-link-pill')) return 'VIEW PR ↗';
+    if (el.classList.contains('issue-link-pill')) return 'ISSUE ↗';
+    if (el.classList.contains('linked-skill-anchor')) return 'CODE / PR ↗';
+    if (el.classList.contains('ach-proof-link')) return 'VERIFY ↗';
+    if (el.classList.contains('contrib-repo-link')) return 'REPO ↗';
+    if (el.classList.contains('radar-dot')) return 'JUMP';
+    if (el.classList.contains('canvas-viewport-wrap')) return 'SCATTER ✦';
+    if (el.classList.contains('project-card')) return 'PROJECT';
+
+    const href = el.getAttribute && el.getAttribute('href');
+    if (href) {
+      if (href.startsWith('mailto:')) return 'EMAIL ↗';
+      const txt = (el.textContent || '').toLowerCase();
+      if (txt.includes('live demo')) return 'DEMO ↗';
+      if (txt.includes('docs')) return 'DOCS ↗';
+      if (txt.includes('repository') || txt.includes('github repo')) return 'REPO ↗';
+      if (el.target === '_blank') return 'OPEN ↗';
+      if (href.startsWith('#')) return 'JUMP';
+    }
+    return '';
+  }
+
+  inspectTarget(el) {
+    if (!el || !el.closest) {
+      this.setMode('idle', '');
+      return;
+    }
+
+    const actionEl = el.closest(
+      'a[href], button, [role="button"], .linked-skill-anchor, .radar-dot, .canvas-viewport-wrap, .project-card'
+    );
+    if (actionEl) {
+      this.setMode('interactive', this.resolveLabel(actionEl));
+      return;
+    }
+
+    const textEl = el.closest(
+      'input, textarea, select, [contenteditable="true"], p, h1, h2, h3, h4, li, td, th, label, code'
+    );
+    if (textEl) {
+      this.setMode('text', '');
+      return;
+    }
+
+    this.setMode('idle', '');
+  }
+
+  setMode(mode, label) {
+    this.mode = mode;
+    this.layer.classList.toggle('is-interactive', mode === 'interactive');
+    this.layer.classList.toggle('is-text', mode === 'text');
+
+    if (mode === 'interactive' && label) {
+      this.tag.textContent = label;
+      this.layer.classList.add('is-labeled');
+    } else {
+      this.layer.classList.remove('is-labeled');
+    }
+  }
+
+  pushSpark(x, y) {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const palette = isLight ? ['#0284c7', '#7c3aed', '#db2777'] : ['#00f5ff', '#a855f7', '#ff007f'];
+    this.particles.push({
+      x: x + (Math.random() - 0.5) * 6,
+      y: y + (Math.random() - 0.5) * 6,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      life: 1,
+      color: palette[this.particles.length % palette.length]
+    });
+    if (this.particles.length > 20) {
+      this.particles.shift();
+    }
+  }
+
+  spawnBurst(x, y) {
+    const burst = document.createElement('div');
+    burst.className = 'galaxy-cursor-burst';
+    burst.style.left = `${x}px`;
+    burst.style.top = `${y}px`;
+    this.layer.appendChild(burst);
+    setTimeout(() => burst.remove(), 460);
+  }
+
+  startLoop() {
+    if (this.rafId !== null) return;
+    const step = (now) => {
+      if (!this.isVisible) {
+        this.rafId = null;
+        return;
+      }
+
+      this.lagX += (this.targetX - this.lagX) * 0.2;
+      this.lagY += (this.targetY - this.lagY) * 0.2;
+      this.auraX += (this.targetX - this.auraX) * 0.12;
+      this.auraY += (this.targetY - this.auraY) * 0.12;
+
+      this.dot.style.transform = `translate3d(${this.targetX}px, ${this.targetY}px, 0) translate(-50%, -50%)`;
+      this.aura.style.transform = `translate3d(${this.auraX}px, ${this.auraY}px, 0) translate(-50%, -50%)`;
+      this.reticle.style.transform = `translate3d(${this.lagX}px, ${this.lagY}px, 0) translate(-50%, -50%)`;
+
+      this.reticle.classList.toggle('flip-tag-left', this.lagX > this.width - 145);
+
+      const rot = this.mode === 'idle' ? Math.sin((now - this.startTime) * 0.002) * 10 : 0;
+      this.reticleBox.style.transform = `rotate(${rot}deg)`;
+
+      if (this.ctx) {
+        this.ctx.clearRect(0, 0, this.width, this.height);
+        if (this.particles.length) {
+          this.particles = this.particles.filter(p => p.life > 0.04);
+          for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life *= 0.89;
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, 2 * p.life, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+      }
+
+      this.rafId = requestAnimationFrame(step);
+    };
+    this.rafId = requestAnimationFrame(step);
+  }
+
+  stopLoop() {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   11. INITIALIZATION ON DOM READY
 ═══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Load initial data and render DOM
@@ -1072,4 +1378,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Initialize 3D Cyber-Hologram Canvas
   new Cyber3DCanvas('hero-3d-canvas');
+
+  // 4. Initialize Galaxy Tracer Cyber Cursor
+  new GalaxyTracerCursor();
 });
